@@ -15,10 +15,50 @@ __generated_with = "0.23.16"
 app = marimo.App(width="medium")
 
 with app.setup:
+    import importlib.metadata as package_metadata
+    import json
     import math
+    import subprocess
+    import sys
     from contextlib import chdir
     from pathlib import Path
     from tempfile import TemporaryDirectory
+
+    JUMP_PORTRAIT_COMMIT = "ff9f46bd2beb5ed6dd93ff4eae337cb465a53a20"
+    JUMP_PORTRAIT_DEPENDENCY = (
+        "jump-portrait @ git+https://github.com/broadinstitute/monorepo.git@"
+        f"{JUMP_PORTRAIT_COMMIT}#subdirectory=libs/jump_portrait"
+    )
+
+    def installed_jump_portrait_commit() -> str | None:
+        """Return the installed VCS commit recorded by Python package metadata."""
+        try:
+            distribution = package_metadata.distribution("jump-portrait")
+        except package_metadata.PackageNotFoundError:
+            return None
+        direct_url_text = distribution.read_text("direct_url.json")
+        if direct_url_text is None:
+            return None
+        direct_url = json.loads(direct_url_text)
+        commit = direct_url.get("vcs_info", {}).get("commit_id")
+        return str(commit) if commit is not None else None
+
+    if installed_jump_portrait_commit() != JUMP_PORTRAIT_COMMIT:
+        subprocess.run(
+            [
+                "uv",
+                "pip",
+                "install",
+                "--python",
+                sys.executable,
+                "--reinstall-package",
+                "jump-portrait",
+                JUMP_PORTRAIT_DEPENDENCY,
+            ],
+            check=True,
+        )
+    if installed_jump_portrait_commit() != JUMP_PORTRAIT_COMMIT:
+        raise RuntimeError("jump-portrait did not install from the required commit")
 
     import marimo as mo
     import matplotlib.colors as mpl
