@@ -28,7 +28,8 @@ uv sync --group dev
 #### For Code Tutorials
 1. **Edit Python scripts** in `scripts/`. Most use Jupytext percent format with `# %%` markers; notebook 14 is a native marimo notebook.
 2. **Test a Jupytext script**: `uv run python scripts/your_tutorial.py`
-3. **Test notebook 14**: `uv run marimo check scripts/14_display_perturbation_images.py` and `uv run marimo edit scripts/14_display_perturbation_images.py`. Notebook 14 runs in Molab rather than Colab.
+3. **Test notebook 14**: `uv run marimo check scripts/14_display_perturbation_images.py` and `uv run marimo edit --sandbox scripts/14_display_perturbation_images.py`.
+   Notebook 14 runs locally in its declared sandbox rather than in Colab.
 4. **Export generated notebooks**: `bash tools/deploy.sh --export-only`
 5. **Preview website**: `quarto preview` (the export step creates notebook 14 in Jupyter format for Quarto)
 

@@ -15,75 +15,17 @@ __generated_with = "0.23.16"
 app = marimo.App(width="medium")
 
 with app.setup:
-    import importlib
-    import importlib.metadata as package_metadata
-    import json
     import math
-    import subprocess
-    import sys
     from contextlib import chdir
     from pathlib import Path
     from tempfile import TemporaryDirectory
 
-    JUMP_PORTRAIT_COMMIT = "ff9f46bd2beb5ed6dd93ff4eae337cb465a53a20"
-    JUMP_PORTRAIT_DEPENDENCY = (
-        "jump-portrait @ git+https://github.com/broadinstitute/monorepo.git@"
-        f"{JUMP_PORTRAIT_COMMIT}#subdirectory=libs/jump_portrait"
-    )
-
-    def installed_jump_portrait_commit() -> str | None:
-        """Return the installed VCS commit recorded by Python package metadata."""
-        try:
-            distribution = package_metadata.distribution("jump-portrait")
-        except package_metadata.PackageNotFoundError:
-            return None
-        direct_url_text = distribution.read_text("direct_url.json")
-        if direct_url_text is None:
-            return None
-        direct_url = json.loads(direct_url_text)
-        commit = direct_url.get("vcs_info", {}).get("commit_id")
-        return str(commit) if commit is not None else None
-
-    if installed_jump_portrait_commit() != JUMP_PORTRAIT_COMMIT:
-        subprocess.run(
-            [
-                "uv",
-                "pip",
-                "install",
-                "--python",
-                sys.executable,
-                "--reinstall-package",
-                "jump-portrait",
-                JUMP_PORTRAIT_DEPENDENCY,
-            ],
-            check=True,
-        )
-        importlib.invalidate_caches()
-
-    import jump_portrait
     import marimo as mo
     import matplotlib.colors as mpl
     import numpy as np
     import pyarrow as pa
     from jump_portrait.fetch import get_item_location_metadata
     from matplotlib import pyplot as plt
-
-    JUMP_PORTRAIT_VERSION = package_metadata.version("jump-portrait")
-    JUMP_PORTRAIT_FILE = str(jump_portrait.__file__)
-    REQUIRED_JUMP_PORTRAIT_EXPORTS = (
-        "CHANNELS",
-        "RequestTrace",
-        "UnsupportedTIFFLayoutError",
-        "get_jump_image_site",
-    )
-    missing_jump_portrait_exports = tuple(
-        name
-        for name in REQUIRED_JUMP_PORTRAIT_EXPORTS
-        if getattr(jump_portrait, name, None) is None
-    )
-    if missing_jump_portrait_exports:
-        missing = ", ".join(missing_jump_portrait_exports)
-        raise RuntimeError(f"jump-portrait is missing required exports: {missing}")
 
     CHANNEL_COLORS = {
         "AGP": "#FF7F00",
@@ -393,7 +335,12 @@ def _():
     reports what was virtualized and what pixel region was read; the workflow
     does not create local TIFF copies.
 
-    [Run the interactive notebook in Molab](https://molab.marimo.io/github/broadinstitute/jump_hub/blob/main/scripts/14_display_perturbation_images.py).
+    From a local JUMP Hub checkout, start the notebook in its declared
+    environment with:
+
+    ```bash
+    uv run marimo edit --sandbox scripts/14_display_perturbation_images.py
+    ```
     """)
     return
 

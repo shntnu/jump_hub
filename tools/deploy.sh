@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Script that converts python scripts into notebooks, runs and publishes them to a website using Quarto and
 # generates Colab copies of the Jupytext tutorials with a '!pip install jump_deps' cell.
-# Native marimo notebook 14 remains available through Molab instead.
+# Native marimo notebook 14 is run locally rather than copied to Colab.
 
 set -euo pipefail
 
