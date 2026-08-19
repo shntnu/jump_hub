@@ -17,7 +17,7 @@ NOTEBOOK_PATH = (
 PROJECT_PATH = Path(__file__).resolve().parents[1] / "pyproject.toml"
 JUMP_PORTRAIT_PIN = (
     "jump-portrait @ git+https://github.com/broadinstitute/monorepo.git@"
-    "87932c950831a817a3dd8952cc197c1a0bfcf527"
+    "7427e1db9ac77e3eb89232c7ba7063bc6a6a23af"
     "#subdirectory=libs/jump_portrait"
 )
 

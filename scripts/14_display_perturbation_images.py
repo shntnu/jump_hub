@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#     "jump-portrait @ git+https://github.com/broadinstitute/monorepo.git@87932c950831a817a3dd8952cc197c1a0bfcf527#subdirectory=libs/jump_portrait",
+#     "jump-portrait @ git+https://github.com/broadinstitute/monorepo.git@7427e1db9ac77e3eb89232c7ba7063bc6a6a23af#subdirectory=libs/jump_portrait",
 #     "marimo>=0.23.0,<0.24.0",
 #     "matplotlib>=3.8.2,<4.0.0",
 #     "numpy>=2.1.2",
