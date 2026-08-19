@@ -128,6 +128,20 @@ def test_channel_urls_preserve_notebook_order(notebook, metadata_rows) -> None:
     assert urls[0]["original TIFF"] == "s3://bucket/0/AGP.tif"
 
 
+def test_index_identity_rows_identify_mirror_and_checksum_boundary(notebook) -> None:
+    identity = {row["property"]: row["value"] for row in notebook.index_identity_rows()}
+
+    assert identity["immutable mirror"] == (
+        "https://d3dw4c1b79pj57.cloudfront.net/19373370/jump_index.parquet/content"
+    )
+    assert identity["source record"] == "Zenodo 19373370"
+    assert identity["expected object"] == "145,197,890 bytes"
+    assert identity["content identity"] == (
+        "sha256:f45ea1a5de091e43caf35358370abf843bd2be47b2810283fd76db472b5acc6a"
+    )
+    assert "do not verify the full-object SHA-256" in identity["checksum boundary"]
+
+
 def test_open_virtual_site_uses_public_lazy_loader(notebook, metadata_rows) -> None:
     calls = []
     expected = object()

@@ -24,7 +24,12 @@ with app.setup:
     import matplotlib.colors as mpl
     import numpy as np
     import pyarrow as pa
-    from jump_portrait.fetch import get_item_location_metadata
+    from jump_portrait.fetch import (
+        DEFAULT_INDEX_HASH,
+        DEFAULT_INDEX_ORIGIN,
+        DEFAULT_INDEX_SIZE,
+        get_item_location_metadata,
+    )
     from matplotlib import pyplot as plt
 
     CHANNEL_COLORS = {
@@ -67,6 +72,27 @@ def channel_urls(row: dict[str, object]) -> list[dict[str, str]]:
     return [
         {"channel": channel, "original TIFF": str(row[f"URL_Orig{channel}"])}
         for channel in CHANNEL_COLORS
+    ]
+
+
+@app.function
+def index_identity_rows() -> list[dict[str, str]]:
+    """Identify the immutable metadata index used by the pinned loader."""
+    return [
+        {"property": "immutable mirror", "value": DEFAULT_INDEX_ORIGIN},
+        {"property": "source record", "value": "Zenodo 19373370"},
+        {
+            "property": "expected object",
+            "value": f"{DEFAULT_INDEX_SIZE:,} bytes",
+        },
+        {"property": "content identity", "value": DEFAULT_INDEX_HASH},
+        {
+            "property": "checksum boundary",
+            "value": (
+                "HTTP range scans do not verify the full-object SHA-256 unless "
+                "every byte is read."
+            ),
+        },
     ]
 
 
@@ -623,10 +649,14 @@ def _(
             mo.ui.table(evidence, pagination=False),
             mo.accordion(
                 {
+                    "Image index identity": mo.ui.table(
+                        index_identity_rows(),
+                        pagination=False,
+                    ),
                     "Original TIFF URLs": mo.ui.table(
                         channel_urls(selected_row),
                         pagination=False,
-                    )
+                    ),
                 }
             ),
         ]
