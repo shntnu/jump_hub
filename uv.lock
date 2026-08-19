@@ -1,5 +1,5 @@
 version = 1
-revision = 2
+revision = 3
 requires-python = ">=3.10, <3.13"
 resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'win32'",
@@ -1208,7 +1208,7 @@ requires-dist = [
     { name = "broad-babel", specifier = ">=0.1.31" },
     { name = "copairs", marker = "python_full_version < '3.13'", specifier = ">=0.5.4,<1.0.0" },
     { name = "itables", specifier = ">=2.2.5" },
-    { name = "jump-portrait", git = "https://github.com/broadinstitute/monorepo.git?subdirectory=libs%2Fjump_portrait&rev=ff9f46bd2beb5ed6dd93ff4eae337cb465a53a20" },
+    { name = "jump-portrait", git = "https://github.com/broadinstitute/monorepo.git?subdirectory=libs%2Fjump_portrait&rev=87932c950831a817a3dd8952cc197c1a0bfcf527" },
     { name = "marimo", specifier = ">=0.23.0,<0.24.0" },
     { name = "matplotlib", specifier = ">=3.8.2,<4.0.0" },
     { name = "polars", specifier = ">=1.5.0,<2.0.0" },
@@ -1228,7 +1228,7 @@ dev = [
 [[package]]
 name = "jump-portrait"
 version = "0.1.1"
-source = { git = "https://github.com/broadinstitute/monorepo.git?subdirectory=libs%2Fjump_portrait&rev=ff9f46bd2beb5ed6dd93ff4eae337cb465a53a20#ff9f46bd2beb5ed6dd93ff4eae337cb465a53a20" }
+source = { git = "https://github.com/broadinstitute/monorepo.git?subdirectory=libs%2Fjump_portrait&rev=87932c950831a817a3dd8952cc197c1a0bfcf527#87932c950831a817a3dd8952cc197c1a0bfcf527" }
 dependencies = [
     { name = "boto3" },
     { name = "broad-babel" },
