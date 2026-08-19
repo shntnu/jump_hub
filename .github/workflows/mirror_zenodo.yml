@@ -24,6 +24,10 @@ on:
         description: "Zenodo concept ID to mirror"
         required: false
         default: "10408587"
+      only_file:
+        description: "Mirror only this filename (empty mirrors every file)"
+        required: false
+        default: ""
       dry_run:
         description: "Set to 1 to preview without uploading"
         required: false
@@ -72,6 +76,7 @@ jobs:
       - name: Run mirror script
         env:
           CONCEPT_ID: ${{ inputs.concept_id || '10408587' }}
+          ONLY_FILE: ${{ inputs.only_file || '' }}
           DRY_RUN: ${{ inputs.dry_run || '0' }}
           # configure-aws-credentials sets env-var credentials, not a named
           # profile in ~/.aws. Empty AWS_PROFILE_NAME tells the script to
