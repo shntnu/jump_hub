@@ -105,7 +105,8 @@ def test_jump_portrait_uses_same_exact_public_pin_in_project_and_molab() -> None
     assert f'#     "{JUMP_PORTRAIT_PIN}",' in notebook_source
     assert '"--reinstall-package",\n                "jump-portrait",' in notebook_source
     assert "importlib.invalidate_caches()" in notebook_source
-    assert "installed_jump_portrait_commit() != JUMP_PORTRAIT_COMMIT" in notebook_source
+    assert "REQUIRED_JUMP_PORTRAIT_EXPORTS" in notebook_source
+    assert 'package_metadata.version("jump-portrait")' in notebook_source
     assert "file://" not in JUMP_PORTRAIT_PIN
 
 

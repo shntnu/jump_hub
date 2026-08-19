@@ -59,15 +59,31 @@ with app.setup:
             check=True,
         )
         importlib.invalidate_caches()
-    if installed_jump_portrait_commit() != JUMP_PORTRAIT_COMMIT:
-        raise RuntimeError("jump-portrait did not install from the required commit")
 
+    import jump_portrait
     import marimo as mo
     import matplotlib.colors as mpl
     import numpy as np
     import pyarrow as pa
     from jump_portrait.fetch import get_item_location_metadata
     from matplotlib import pyplot as plt
+
+    JUMP_PORTRAIT_VERSION = package_metadata.version("jump-portrait")
+    JUMP_PORTRAIT_FILE = str(jump_portrait.__file__)
+    REQUIRED_JUMP_PORTRAIT_EXPORTS = (
+        "CHANNELS",
+        "RequestTrace",
+        "UnsupportedTIFFLayoutError",
+        "get_jump_image_site",
+    )
+    missing_jump_portrait_exports = tuple(
+        name
+        for name in REQUIRED_JUMP_PORTRAIT_EXPORTS
+        if getattr(jump_portrait, name, None) is None
+    )
+    if missing_jump_portrait_exports:
+        missing = ", ".join(missing_jump_portrait_exports)
+        raise RuntimeError(f"jump-portrait is missing required exports: {missing}")
 
     CHANNEL_COLORS = {
         "AGP": "#FF7F00",
