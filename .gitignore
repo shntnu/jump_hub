@@ -1,4 +1,6 @@
 /.quarto/
+__pycache__/
+__marimo__/
 /_site/
 .devenv/
 .venv/

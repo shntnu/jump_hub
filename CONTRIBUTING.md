@@ -26,11 +26,13 @@ uv sync --group dev
 3. **Check rendering**: Navigate to your changed pages in the preview
 
 #### For Code Tutorials
-1. **Edit Python scripts** in `scripts/` (these use Jupytext percent format with `# %%` markers)
-2. **Test your script runs**: `uv run python scripts/your_tutorial.py`
-3. **Preview website**: `quarto preview` (Quarto can render .py files directly)
+1. **Edit Python scripts** in `scripts/`. Most use Jupytext percent format with `# %%` markers; notebook 14 is a native marimo notebook.
+2. **Test a Jupytext script**: `uv run python scripts/your_tutorial.py`
+3. **Test notebook 14**: `uv run marimo check scripts/14_display_perturbation_images.py` and `uv run marimo edit scripts/14_display_perturbation_images.py`. Notebook 14 runs in Molab rather than Colab.
+4. **Export generated notebooks**: `bash tools/deploy.sh --export-only`
+5. **Preview website**: `quarto preview` (the export step creates notebook 14 in Jupyter format for Quarto)
 
-**Important**: DO NOT generate .ipynb files locally - they are created automatically during deployment
+**Important**: Do not edit or commit generated `.ipynb` files. The export and deployment commands create them from the Python sources.
 
 ## Deployment Process (Automated)
 

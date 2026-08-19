@@ -4,6 +4,15 @@ import nbformat
 from nbformat.notebooknode import from_dict
 from nbformat.validator import normalize
 
+MARIMO_NOTEBOOK = "14_display_perturbation_images.ipynb"
+
+
+def colab_notebooks(input_path: Path) -> list[Path]:
+    """Return Jupyter tutorials that should have Colab copies."""
+    return sorted(
+        path for path in input_path.glob("*.ipynb") if path.name != MARIMO_NOTEBOOK
+    )
+
 
 def insert_deps_cell(filepath: Path, out_dir: Path):
     """
@@ -15,14 +24,16 @@ def insert_deps_cell(filepath: Path, out_dir: Path):
         nb = nbformat.read(f, as_version=4)
 
     # Create a new cell with some content
-    new_cell = from_dict({
-        "cell_type": "code",
-        "execution_count": 0,
-        "metadata": {},
-        "outputs": [],
-        "source": "!pip install jump_deps",
-        "id": nb.cells[0]["id"][::-1],
-    })
+    new_cell = from_dict(
+        {
+            "cell_type": "code",
+            "execution_count": 0,
+            "metadata": {},
+            "outputs": [],
+            "source": "!pip install jump_deps",
+            "id": nb.cells[0]["id"][::-1],
+        }
+    )
     # Append the new cell to the notebook's cells list
     nb.cells.insert(1, new_cell)
 
@@ -39,7 +50,7 @@ if __name__ == "__main__":
     colab_dir = Path("colab")
     colab_dir.mkdir(exist_ok=True, parents=True)
 
-    files = list(input_path.glob("*.ipynb"))
+    files = colab_notebooks(input_path)
     print(files)
     for fpath in files:
         insert_deps_cell(fpath, colab_dir)

@@ -13,7 +13,8 @@ dependencies = [
     "biopython<2.0,>=1.84",
     "broad-babel>=0.1.31",
     "copairs>=0.5.4,<1.0.0; python_version < '3.13'",
-    "jump-portrait>=0.1.1",
+    "jump-portrait @ git+https://github.com/broadinstitute/monorepo.git@ff9f46bd2beb5ed6dd93ff4eae337cb465a53a20#subdirectory=libs/jump_portrait",
+    "marimo>=0.23.0,<0.24.0",
     "itables>=2.2.5",
 ]
 name = "jump_deps"
@@ -44,3 +45,6 @@ dev = [
 
 [tool.uv.workspace]
 members = []
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/14_display_perturbation_images.py" = ["B018", "PLR1711"]
