@@ -15,6 +15,7 @@ __generated_with = "0.23.16"
 app = marimo.App(width="medium")
 
 with app.setup:
+    import importlib
     import importlib.metadata as package_metadata
     import json
     import math
@@ -57,6 +58,7 @@ with app.setup:
             ],
             check=True,
         )
+        importlib.invalidate_caches()
     if installed_jump_portrait_commit() != JUMP_PORTRAIT_COMMIT:
         raise RuntimeError("jump-portrait did not install from the required commit")
 
